@@ -34,6 +34,15 @@ Before animating a screen, game, or film, read `references/motion-stack/README.m
 
 Before designing a screen, read `references/design-kit/README.md`. Put exact values in the tokens at the top of `DESIGN.md` (Google's DESIGN.md format) before writing interface code, and review each finished screen against `references/design-kit/design-floor.md` on the rendered result. Pick icons, styling, chart and data tools only from `references/design-kit/CATALOG.md` `references/design-kit/DATA.md` and `references/design-kit/MOBILE.md`, and only when `PRODUCT.md` asks for them; respect the licence notes there. `DESIGN.md` wins over the design kit.
 
+## Games
+
+When `PRODUCT.md` says the project is a browser game:
+
+- Follow the golden path in `GhostChatDev/ghost-skills` `skills/INDEX.md` when that repository is available to the session: planning, genre (`game-genres`), look (`art-styles`), engine, `game-loop-contract`, the engine skill, then `web-game-testing`.
+- Every game, whatever the engine, has the four screens (title, playing, paused, over), buttons named Play, Pause, Resume and Play again, a pause when the tab is hidden, a restart that resets the whole run, and a read-only `window.game` with at least `screen` and `score`. The Ghost Screenshots play test presses Start by name and reads `window.game.screen`.
+- A 3D browser game with no engine chosen starts from `GhostChatDev/ghost-game-template`, whose own `AGENTS.md` then applies.
+- Build an original game: a genre is free to use; a named game's title, characters, levels, art and music are not.
+
 ## Product recipes
 
 Consult a file in `references/product-recipes/` only when `PRODUCT.md` explicitly selects that recipe by name. A recipe does not authorize dependencies, services, or implementation by itself. If `PRODUCT.md` names none, ignore the folder. See `references/product-recipes/README.md`.
