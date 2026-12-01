@@ -15,6 +15,10 @@ PRODUCT.md answers who this is for, what it does, which platforms, what is out o
 DESIGN.md answers the visual direction, colour roles rather than hex lists, type scale, spacing, how inputs behave, and motion timing including reduced motion.
 The stop line is the whole point of that section. An unfilled template that gets built on anyway is the same trap as skip-while-draft: unverified work wearing the shape of waiting work.
 
+## Optional Blender assets
+
+A project that wants 3D models made in Blender opts in by selecting **Blender asset production** in `PRODUCT.md`. The agent then follows [the Blender pipeline kit](references/blender-pipeline/README.md): an asset brief, the upstream Blender skills it needs, a plain `.glb` first, and QA all the way into the app. Blender itself is not available in Ghost Code's cloud sandbox; until a project adds its own headless Blender job, the agent delivers the brief and the script for you to run.
+
 ## Optional Ghost Code product research
 
 [The improvement candidates](references/ghost-code-improvements/README.md) record a prioritized assessment of measurement, secret scanning, task reliability, deployment, documentation retrieval, and exploratory testing. This is maintainer research, not a dependency list or a request to add these services to generated apps. Adoption requires a separately approved project decision.

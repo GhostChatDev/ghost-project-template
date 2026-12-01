@@ -24,5 +24,5 @@ All entries are optional references. License labels were checked from public rep
 | 11 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | Review method only. | No. |
 | 12 | [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Review words and slop checks only. | No. |
 | 13 | [Three.js](https://github.com/mrdoob/three.js) | MIT | One focused 3D region. | Only if the user asked for 3D; otherwise read only. |
-| 14 | [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | MIT | Scripted asset workflow ideas. | No. Unavailable in Ghost Code’s cloud sandbox; ask for a script, turnaround, and one small `.glb`. |
+| 14 | [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | MIT | Scripted asset workflow ideas. | No. Unavailable in Ghost Code’s cloud sandbox; ask for a script, turnaround, and one small `.glb`. Headless Blender production (a separate capability, opt-in, not yet built) is described in `references/blender-pipeline/`. |
 | 15 | [Remotion skills](https://github.com/remotion-dev/skills) | No public license file found | Video-production skill structure. | Read with entry 3; do not install independently. |
