@@ -28,9 +28,11 @@ Required around it:
 - If a project needs the scripts, copy the reviewed files it uses into `tools/blender/vendor/` from the pinned revision, with upstream's `LICENSE` beside them, and record the commit in `tools/blender/upstream.lock.json`. Never use symlinks in the repository.
 - Upgrading means a new review of the diff, then a new pin. Never track upstream `main`.
 
-## Downloading Blender
+## Getting Blender
 
-Upstream CI downloads Blender with `curl | tar` and no checksum. A project workflow must instead:
+Preferred: the `bpy` wheel from PyPI, installed with `pip install --require-hashes -r requirements-blender.txt`, where every wheel (bpy and each dependency) carries its SHA-256. pip refuses any file whose hash differs. `ghost-blender-lab` does this.
+
+If a project uses the Blender binary instead: upstream CI downloads it with `curl | tar` and no checksum. A project workflow must instead:
 
 1. Download a pinned version from the official Blender download site.
 2. Check the file's SHA-256 against the checksum the Blender project publishes for that file, and stop on a mismatch.
@@ -39,7 +41,7 @@ Upstream CI downloads Blender with `curl | tar` and no checksum. A project workf
 
 Do not use whatever version a system package manager happens to install.
 
-## Rules for `.github/workflows/ghost-blender-assets.yml` (when a project builds it)
+## Rules for the Blender workflow (`ghost-blender-lab/.github/workflows/blender-assets.yml` follows them)
 
 - Separate from `ghost-screenshots.yml`; triggered only by changes under `assets-src/blender/**`, `tools/blender/**` or the workflow itself, plus `workflow_dispatch`.
 - `permissions: contents: read`. It produces artifacts; a person decides what gets committed. No `pull_request_target`, no secrets, no write tokens.

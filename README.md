@@ -17,7 +17,7 @@ The stop line is the whole point of that section. An unfilled template that gets
 
 ## Optional Blender assets
 
-A project that wants 3D models made in Blender opts in by selecting **Blender asset production** in `PRODUCT.md`. The agent then follows [the Blender pipeline kit](references/blender-pipeline/README.md): an asset brief, the upstream Blender skills it needs, a plain `.glb` first, and QA all the way into the app. Blender itself is not available in Ghost Code's cloud sandbox; until a project adds its own headless Blender job, the agent delivers the brief and the script for you to run.
+A project that wants 3D models made in Blender opts in by selecting **Blender asset production** in `PRODUCT.md`. The agent then follows [the Blender pipeline kit](references/blender-pipeline/README.md): an asset brief, the upstream Blender skills it needs, a plain `.glb` first, and QA all the way into the app. Blender runs headless as the `bpy` Python module (no Blender install, no GPU); the working example with its GitHub Actions job is [GhostChatDev/ghost-blender-lab](https://github.com/GhostChatDev/ghost-blender-lab).
 
 ## Optional Ghost Code product research
 

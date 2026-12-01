@@ -28,7 +28,7 @@ An asset is finished when every line that applies below is **passed**, with numb
 ## 5. Look
 
 - [ ] Review images show the silhouette, the materials and a wireframe from at least four angles.
-- Upstream's headless path is `blender-asset-qa/scripts/review_shots.py`, which renders with Workbench. Upstream's own CI skips Workbench and EEVEE renders on GPU-less runners (`BAS_SKIP_GPU=1`), so on a standard GitHub-hosted runner these images **may not render**. If they do not, say so and use the app screenshot in step 6 as the visual check; never call the look passed without an image someone looked at.
+- Upstream's headless path is `blender-asset-qa/scripts/review_shots.py`, which renders with Workbench. Upstream's own CI skips Workbench and EEVEE renders on GPU-less runners (`BAS_SKIP_GPU=1`). With Mesa's software OpenGL installed (`libegl1 libgl1-mesa-dri libegl-mesa0`), `ghost-blender-lab` renders them on a standard GitHub-hosted runner. Without OpenGL, Blender can **crash the whole process** instead of raising an error, so render in a separate, time-limited process and report a crash as **unverified**. Never call the look passed without an image someone looked at.
 
 ## 6. In the real app
 
