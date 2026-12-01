@@ -45,7 +45,7 @@ When `PRODUCT.md` says the project is a browser game:
 
 ## Blender asset pipeline
 
-Consult `references/blender-pipeline/README.md` only when `PRODUCT.md` explicitly selects Blender asset production. It authorizes nothing by itself: no Blender install, no MCP server, no vendored scripts, no new workflow. Blender cannot run in Ghost Code's cloud sandbox, and live Blender MCP is unavailable there; never report an asset as made, checked or loaded unless that step actually ran (see `references/blender-pipeline/QA.md`).
+Consult `references/blender-pipeline/README.md` only when `PRODUCT.md` explicitly selects Blender asset production. It authorizes nothing by itself: no Blender install, no MCP server, no vendored scripts, no new workflow. The working example is `GhostChatDev/ghost-blender-lab`: Blender runs headless as the `bpy` module from PyPI (Python 3.13), there and on GitHub Actions. The Blender desktop app and live Blender MCP are unavailable in the cloud sandbox. Never report an asset as made, checked or loaded unless that step actually ran (see `references/blender-pipeline/QA.md`).
 
 ## Product recipes
 

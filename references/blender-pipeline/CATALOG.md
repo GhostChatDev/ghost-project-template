@@ -20,6 +20,7 @@ Files read: `README.md`, `LICENSE`, `skills/*/SKILL.md` front matter, `skills/bl
 - Host-side wrapper: **Python 3.9+**, no `bpy` needed on the host (`run_in_blender.py` docstring).
 - Blender is found from `$BLENDER_EXE`, then `PATH`, then standard install folders, newest version wins (`run_in_blender.py`). Set `BLENDER_EXE` explicitly in CI so the version is never a guess.
 - A Blender MCP server is optional: "with one, agents work in your open Blender; without, they run Blender in the background" (`README.md`).
+- `blender-pipeline-automation` also names the `bpy` pip module: `pip install bpy==5.3.*` (Python 3.13) "gives `import bpy` in plain Python", with "no UI and no GPU module by default". The upstream scripts' `run()` functions work from it unchanged: `ghost-blender-lab` calls `qa_check`, `mesh_stats`, `review_shots` and `export_asset` that way.
 
 Upstream CI (`.github/workflows/ci.yml`) targets Blender **5.2.3** and **5.3.0**, downloads them from `download.blender.org` **without a checksum check**, and sets `BAS_SKIP_GPU=1`, which skips EEVEE and Workbench renders. That shows the intended test setup. It is not proof that those runs pass, and not proof that the binaries are reachable from your runner. The official download pages could not be reached from the sandbox where this was written, so the URL pattern and checksums are **unverified here**: the first project job must download from the official site, check the published SHA-256, and print `blender --version` before doing anything else.
 

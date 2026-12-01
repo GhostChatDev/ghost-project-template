@@ -15,14 +15,15 @@ Upstream reference: [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-
 | Layer | What it is | Status in Ghost Code today |
 |---|---|---|
 | 1. Knowledge | The agent reads the right Blender skills and writes a Blender Python script for the asset. | Available: the upstream skills are text an agent can read. |
-| 2. Execution | A machine with Blender runs that script and writes the `.glb`. | **Not available in Ghost Code's cloud sandbox** (no Blender binary). Live Blender MCP is also unavailable there (see `references/motion-stack/CATALOG.md` entry 14). A headless GitHub Actions job is a **proposed** path, not built or verified yet. |
+| 2. Execution | Blender runs that script and writes the `.glb`. | **Works headless as the `bpy` module from PyPI** (Python 3.13, no Blender install, no GPU): proven on GitHub Actions in [GhostChatDev/ghost-blender-lab](https://github.com/GhostChatDev/ghost-blender-lab) (17 of 17 checks) and in a Claude Code cloud sandbox on 2026-12-01. **Not yet tried inside a Ghost Code session**: it needs Python 3.13, PyPI access and about 1 GB of disk. The Blender desktop app and live Blender MCP stay unavailable in the cloud sandbox (see `references/motion-stack/CATALOG.md` entry 14). |
 | 3. Verification | Geometry and export checks, review images, and the asset loading in the real app. | Defined in [QA.md](QA.md). Each check is reported as passed, failed or **unverified**. |
 
-Until layer 2 exists for a project, the honest deliverable is: the asset brief, the Blender script, and instructions for the person to run it on their own machine with Blender installed — or a code-built placeholder in the app.
+If `bpy` cannot be installed where the agent runs, the honest deliverable is: the asset brief, the Blender script, and the lab's workflow to build it on GitHub Actions (or instructions to run it on the person's own machine) — with a code-built placeholder in the app until the `.glb` exists.
 
-## Two ways Blender can run (they are different capabilities)
+## Three ways Blender can run (they are different capabilities)
 
-- **Headless:** `blender -b --factory-startup -P script.py` in the background, on a machine or CI runner that has Blender. This is what a GitHub Actions job would use. Recommended first.
+- **`bpy` module (recommended):** `pip install --require-hashes -r requirements-blender.txt`, then plain `python` scripts `import bpy`. No Blender install, no window. Upstream mentions it in `blender-pipeline-automation` ("no UI and no GPU module by default, and it's large (~300 MB)"; installed with dependencies it took about 1 GB). Used by `ghost-blender-lab`.
+- **Headless binary:** `blender -b --factory-startup -P script.py` on a machine that has Blender installed. Same data API; needs the download and checksum rules in [SECURITY.md](SECURITY.md).
 - **Live (MCP):** an MCP server drives a Blender window someone has open. Needs a desktop with Blender running; unavailable in the cloud sandbox. Do not describe it as supported.
 
 ## Files
@@ -41,20 +42,23 @@ Until layer 2 exists for a project, the honest deliverable is: the asset brief, 
 - Compression (the upstream `web` preset: meshopt + WebP, or `--draco`) comes later, and only after the app's loader has been tested with it.
 - Blender is a production tool, never an app dependency. Visitors load the exported `.glb`; they never run Blender.
 
-## Proposed layout in a project that opts in
+## Layout in a project that opts in
 
-These paths are a proposal for a project that has selected Blender asset production. They are not created by this template.
+Copy it from the working example, [GhostChatDev/ghost-blender-lab](https://github.com/GhostChatDev/ghost-blender-lab) (`AGENTS.md` there has the commands). These paths are not created by this template.
 
 | Path | Purpose |
 |---|---|
 | `assets-src/blender/<asset>/ASSET.md` | The filled brief. |
+| `assets-src/blender/<asset>/asset.json` | Size, budgets, export preset and output path, read by the checks. |
 | `assets-src/blender/<asset>/build.py` | The repeatable Blender script that makes the asset. |
-| `tools/blender/upstream.lock.json` | Upstream commit, Blender version, download URL and SHA-256. |
+| `requirements-blender.txt` | `bpy` and its dependencies, pinned by SHA-256. |
+| `tools/blender/make_asset.py`, `tools/blender/check_app.mjs` | The Blender-side checks and the in-app checks ([QA.md](QA.md)). |
+| `tools/blender/upstream.lock.json` | Upstream commit and the SHA-256 of every vendored file. |
 | `tools/blender/vendor/` | Reviewed, pinned copies of only the upstream scripts used, with the upstream `LICENSE`. |
-| `.github/workflows/ghost-blender-assets.yml` | A separate, opt-in, time-limited job (rules in [SECURITY.md](SECURITY.md)). Keep it apart from the screenshot workflow until it works. |
+| `.github/workflows/blender-assets.yml` | A separate, time-limited job (rules in [SECURITY.md](SECURITY.md)), apart from the screenshot workflow. |
 | The app's existing public asset folder | Only the final `.glb` files the app loads. Small files are committed; temporary workflow artifacts are never used as production asset URLs. |
 
 ## Limits
 
-- This kit was written from a reading of the upstream repository. No Blender was run and no Ghost Code–Blender execution path was tested while writing it.
-- Upstream's own CI skips GPU-dependent renders, so a passing upstream run says nothing about render quality. See [QA.md](QA.md).
+- The pipeline was proven in `ghost-blender-lab` (GitHub Actions and a Claude Code sandbox), not yet inside a Ghost Code session.
+- Upstream's own CI skips GPU-dependent renders, so a passing upstream run says nothing about render quality. The lab renders its review images with Mesa software OpenGL instead. See [QA.md](QA.md).
