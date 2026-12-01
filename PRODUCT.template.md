@@ -7,6 +7,7 @@ Copy this file to `PRODUCT.md` at the start of a project. Replace the prompts wi
 - **Working name:** What is the project called?
 - **One-sentence description:** What is it, in plain language?
 - **Project type:** Is it an app, a game, or something else?
+- **For a game: genre and art style:** Which one genre (for example puzzle, tower defense, endless runner, word game) and which one look (for example low poly, voxel, pixel art)? What makes it original rather than a copy of an existing game?
 - **Current stage:** Is this a prototype, an MVP, or an established product?
 
 ## Audience
