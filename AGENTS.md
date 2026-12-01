@@ -43,6 +43,10 @@ When `PRODUCT.md` says the project is a browser game:
 - A 3D browser game with no engine chosen starts from `GhostChatDev/ghost-game-template`, whose own `AGENTS.md` then applies.
 - Build an original game: a genre is free to use; a named game's title, characters, levels, art and music are not.
 
+## Blender asset pipeline
+
+Consult `references/blender-pipeline/README.md` only when `PRODUCT.md` explicitly selects Blender asset production. It authorizes nothing by itself: no Blender install, no MCP server, no vendored scripts, no new workflow. Blender cannot run in Ghost Code's cloud sandbox, and live Blender MCP is unavailable there; never report an asset as made, checked or loaded unless that step actually ran (see `references/blender-pipeline/QA.md`).
+
 ## Product recipes
 
 Consult a file in `references/product-recipes/` only when `PRODUCT.md` explicitly selects that recipe by name. A recipe does not authorize dependencies, services, or implementation by itself. If `PRODUCT.md` names none, ignore the folder. See `references/product-recipes/README.md`.
