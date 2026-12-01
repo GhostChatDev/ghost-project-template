@@ -41,6 +41,7 @@ If `bpy` cannot be installed where the agent runs, the honest deliverable is: th
 - **First proof:** one original low-poly prop, exported as a **plain** `.glb` (the upstream `gltf` preset), loaded in a minimal test scene without console errors. Not a character, a simulation and a cinematic at once.
 - Compression (the upstream `web` preset: meshopt + WebP, or `--draco`) comes later, and only after the app's loader has been tested with it.
 - Blender is a production tool, never an app dependency. Visitors load the exported `.glb`; they never run Blender.
+- AI-generated models (for example the paid Scenario for Blender extension) are optional, cost money and run only in the Blender app on the person's computer. Rules and facts: [CATALOG.md](CATALOG.md#optional-paid-scenario-for-blender-ai-generation).
 
 ## Layout in a project that opts in
 
