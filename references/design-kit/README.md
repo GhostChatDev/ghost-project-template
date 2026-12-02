@@ -17,3 +17,20 @@ Optional check, when Node is available: `npx @google/design.md lint DESIGN.md` v
 `design-floor.md` is written in our own words. Its ideas are the points where several public design skills for coding agents agree (Anthropic's frontend-design skill, Impeccable, Hallmark and ui-ux-pro-max; links and licences in `CATALOG.md`). No text was copied from them; where they disagree, `DESIGN.md` decides.
 
 Licences were read from the public repositories on 22 November 2026. Recheck before reusing any code or text from them.
+
+## One brand for apps and films
+
+When the person has a brand (their colours and fonts) that their videos and pictures should share, keep it in one
+design-token file in the W3C Design Tokens format (DTCG 2025.10, designtokens.org): `brand.tokens.json`, with the
+colour roles `background`, `surface`, `ink`, `muted`, `accent`, `accent2` and `font.family`, `font.weight-display`,
+`font.weight-body`. Copy `brands/harbor.tokens.json` from `GhostChatDev/ghost-video-lab` as the starting point.
+
+- In `ghost-video-lab`, `node tools/brand.mjs brands/<name>.tokens.json` checks it (valid tokens; text readable at
+  WCAG 4.5:1, muted text 3:1, button text on the accent 4.5:1) and writes three things from the same values:
+  the film look, `<name>.css` (`--brand-color-ink`...) and `<name>.DESIGN.md` (these tokens, ready for the top of
+  `DESIGN.md`).
+- The roles map as: `ink` → `text`, `muted` → `text-muted`, `accent` → `primary`, `accent2` → `highlight`, and
+  `on-primary` is whichever of ink and background reads better on the accent.
+- Change a colour in the brand file only, then regenerate: never edit the generated look, CSS or tokens by hand,
+  or the app and the films drift apart.
+
