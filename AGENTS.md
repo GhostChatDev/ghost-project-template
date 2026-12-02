@@ -77,6 +77,14 @@ Before calling a slice complete, check what is relevant to that slice:
 
 Do not mark work complete merely because it builds. Review the resulting screen or play the resulting system when the available tools allow it.
 
+## Workflows (GitHub Actions)
+
+A workflow you add follows the same rules as this template's own: every action pinned to a full commit SHA with its
+version as a comment (`uses: actions/checkout@<sha> # v7.0.1`), `permissions: contents: read` unless a step must
+write, `persist-credentials: false` on checkouts that never push, and event values passed to scripts through `env:`,
+never as `${{ ... }}` inside `run:`. The Workflow Security check (zizmor) fails anything else; Dependabot moves
+the pins forward weekly. Tools installed in CI are pinned to exact versions (with hashes for pip).
+
 ## Handoff
 
 Summarize the completed slice, any assumptions, and the checks performed. Call out unresolved decisions or behavior separately. Stop for review when requested rather than continuing into another screen or system.
