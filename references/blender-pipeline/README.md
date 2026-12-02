@@ -37,7 +37,7 @@ If `bpy` cannot be installed where the agent runs, the honest deliverable is: th
 
 ## Start small
 
-- Load only the skills the asset needs. For a first static prop: `blender-core`, `blender-scene-setup`, `blender-hardsurface-modeling`, `blender-pbr-materials`, `blender-game-optimization`, `blender-export-pipelines`, `blender-asset-qa`. Add UV, texturing or baking only when the brief asks for textures; add rigging and animation only for an animated asset.
+- Load only the skills the asset needs. For a first static prop: `blender-core`, `blender-scene-setup`, `blender-hardsurface-modeling`, `blender-pbr-materials`, `blender-game-optimization`, `blender-export-pipelines`, `blender-asset-qa`. Add UV, texturing or baking only when the brief asks for textures; add rigging and animation only for an animated asset. Worked examples in `ghost-blender-lab`: `spin-gem` (object animation, one looping clip) and `scout` (a rigged character, 9 bones, Idle / Walk / Run, the player in its `play.html`); their checks cover clip length, clean loops, skin weights and the rig in the `.glb`.
 - **First proof:** one original low-poly prop, exported as a **plain** `.glb` (the upstream `gltf` preset), loaded in a minimal test scene without console errors. Not a character, a simulation and a cinematic at once.
 - Compression (the upstream `web` preset: meshopt + WebP, or `--draco`) comes later, and only after the app's loader has been tested with it.
 - Blender is a production tool, never an app dependency. Visitors load the exported `.glb`; they never run Blender.
