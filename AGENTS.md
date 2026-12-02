@@ -9,6 +9,14 @@ These instructions apply to apps and games built from this template. They define
 3. If either file is missing, use its corresponding `*.template.md` file to gather the missing decisions before implementation. Do not silently substitute preferences from another project.
 4. Treat explicit product and design decisions as constraints. Ask before changing anything listed as must not change.
 
+## Specs before code (features bigger than one slice)
+
+For a new product or a feature that needs more than one slice, follow `references/spec-driven/README.md` (after
+GitHub's Spec Kit): `specs/<NNN>-<name>/spec.md` (what and why, user stories with Given/When/Then, `FR-###`,
+`SC-###`, open questions as `[NEEDS CLARIFICATION: ...]`), ask the person the open questions, then `plan.md`
+(within PRODUCT.md, DESIGN.md and these rules), then `tasks.md` (every `FR-###` covered), then build one user story
+at a time. Never guess past a `[NEEDS CLARIFICATION]`; the Spec Check workflow fails a plan or tasks written over one.
+
 ## Work in small, reviewable slices
 
 - Work on one screen or one game system at a time.
