@@ -15,6 +15,13 @@ PRODUCT.md answers who this is for, what it does, which platforms, what is out o
 DESIGN.md answers the visual direction, colour roles rather than hex lists, type scale, spacing, how inputs behave, and motion timing including reduced motion.
 The stop line is the whole point of that section. An unfilled template that gets built on anyway is the same trap as skip-while-draft: unverified work wearing the shape of waiting work.
 
+## Specs before code
+
+A feature bigger than one screen starts as a written spec in `specs/<NNN>-<name>/`: user stories with
+Given/When/Then, numbered requirements, open questions marked instead of guessed, then a plan and a task list that
+covers every requirement ([the spec-driven kit](references/spec-driven/README.md), after GitHub's Spec Kit). The
+Spec Check workflow refuses a plan written over an open question and a requirement no task delivers.
+
 ## Optional Blender assets
 
 A project that wants 3D models made in Blender opts in by selecting **Blender asset production** in `PRODUCT.md`. The agent then follows [the Blender pipeline kit](references/blender-pipeline/README.md): an asset brief, the upstream Blender skills it needs, a plain `.glb` first, and QA all the way into the app. Blender runs headless as the `bpy` Python module (no Blender install, no GPU); the working example with its GitHub Actions job is [GhostChatDev/ghost-blender-lab](https://github.com/GhostChatDev/ghost-blender-lab).

@@ -9,6 +9,14 @@ These instructions apply to apps and games built from this template. They define
 3. If either file is missing, use its corresponding `*.template.md` file to gather the missing decisions before implementation. Do not silently substitute preferences from another project.
 4. Treat explicit product and design decisions as constraints. Ask before changing anything listed as must not change.
 
+## Specs before code (features bigger than one slice)
+
+For a new product or a feature that needs more than one slice, follow `references/spec-driven/README.md` (after
+GitHub's Spec Kit): `specs/<NNN>-<name>/spec.md` (what and why, user stories with Given/When/Then, `FR-###`,
+`SC-###`, open questions as `[NEEDS CLARIFICATION: ...]`), ask the person the open questions, then `plan.md`
+(within PRODUCT.md, DESIGN.md and these rules), then `tasks.md` (every `FR-###` covered), then build one user story
+at a time. Never guess past a `[NEEDS CLARIFICATION]`; the Spec Check workflow fails a plan or tasks written over one.
+
 ## Work in small, reviewable slices
 
 - Work on one screen or one game system at a time.
@@ -62,6 +70,10 @@ Before calling a slice complete, check what is relevant to that slice:
 - **Games:** gameplay timing, input response, pause/resume, restart, win/loss, and interruption behavior where applicable.
 - **Motion:** transitions and animations match the design; reduced-motion behavior is provided where needed.
 - **Verification:** run the project's existing relevant build, tests, or preview. Report what was checked and what could not be checked.
+- **Approved screenshots:** when the project has Playwright tests, a finished screen gets a visual check
+  (`await expect(page).toHaveScreenshot()`, with animations disabled, changing content such as dates and avatars
+  masked, the same pinned browser locally and in CI). Approve a new or changed screenshot (`--update-snapshots`) only
+  after looking at it, and say so; never approve to make a failing check pass.
 
 Do not mark work complete merely because it builds. Review the resulting screen or play the resulting system when the available tools allow it.
 
