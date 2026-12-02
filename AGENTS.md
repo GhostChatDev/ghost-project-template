@@ -40,7 +40,8 @@ When `PRODUCT.md` says the project is a browser game:
 
 - Follow the golden path in `GhostChatDev/ghost-skills` `skills/INDEX.md` when that repository is available to the session: planning, genre (`game-genres`), look (`art-styles`), engine, `game-loop-contract`, the engine skill, then `web-game-testing`.
 - Every game, whatever the engine, has the four screens (title, playing, paused, over), buttons named Play, Pause, Resume and Play again, a pause when the tab is hidden, a restart that resets the whole run, and a read-only `window.game` with at least `screen` and `score`. The Ghost Screenshots play test presses Start by name and reads `window.game.screen`.
-- A 3D browser game with no engine chosen starts from `GhostChatDev/ghost-game-template`, whose own `AGENTS.md` then applies.
+- A 3D browser game with no engine chosen starts from `GhostChatDev/ghost-game-template`, and a 2D one from `phaser/` or `littlejs/` in `GhostChatDev/ghost-game-template-2d`; the starter's own `AGENTS.md` then applies.
+- Videos, thumbnails and posters for the project are made in `GhostChatDev/ghost-video-lab` (looks, recipes, rendered and checked MP4/PNG), not in the app.
 - Build an original game: a genre is free to use; a named game's title, characters, levels, art and music are not.
 
 ## Blender asset pipeline
