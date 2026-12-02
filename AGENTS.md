@@ -70,6 +70,10 @@ Before calling a slice complete, check what is relevant to that slice:
 - **Games:** gameplay timing, input response, pause/resume, restart, win/loss, and interruption behavior where applicable.
 - **Motion:** transitions and animations match the design; reduced-motion behavior is provided where needed.
 - **Verification:** run the project's existing relevant build, tests, or preview. Report what was checked and what could not be checked.
+- **Approved screenshots:** when the project has Playwright tests, a finished screen gets a visual check
+  (`await expect(page).toHaveScreenshot()`, with animations disabled, changing content such as dates and avatars
+  masked, the same pinned browser locally and in CI). Approve a new or changed screenshot (`--update-snapshots`) only
+  after looking at it, and say so; never approve to make a failing check pass.
 
 Do not mark work complete merely because it builds. Review the resulting screen or play the resulting system when the available tools allow it.
 
