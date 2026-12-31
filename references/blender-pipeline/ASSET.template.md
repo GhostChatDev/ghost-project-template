@@ -20,7 +20,7 @@ Copy to `assets-src/blender/<asset-name>/ASSET.md` and fill it in before any mod
 
 ## Look
 
-- **Style** (from `DESIGN.md` / `ghost-skills` `art-styles`, e.g. low poly, toon, voxel):
+- **Style** (from `DESIGN.md` / `ghost-game-skills` `art-styles`, e.g. low poly, toon, voxel):
 - **Palette** (hex, with roles) or material list:
 - **Textures:** none (flat colours) / baked / painted. "None" is the cheapest and the right first choice for low poly.
 - **Reference images:** only ones the person owns or may use; list their source:

@@ -7,7 +7,7 @@ Upstream reference: [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-
 ## When to read it
 
 1. Read `PRODUCT.md` and `DESIGN.md` first. They win over everything here.
-2. Use this kit only when `PRODUCT.md` explicitly selects **Blender asset production** (for example under *Technology constraints* or *In scope now*). A request for "3D" alone is not a selection: code-built three.js shapes (see `ghost-skills` `art-styles`) need no Blender at all.
+2. Use this kit only when `PRODUCT.md` explicitly selects **Blender asset production** (for example under *Technology constraints* or *In scope now*). A request for "3D" alone is not a selection: code-built three.js shapes (see `ghost-game-skills` `art-styles`) need no Blender at all.
 3. If `PRODUCT.md` does not select it, ignore this folder.
 
 ## Three layers — never report one as all three

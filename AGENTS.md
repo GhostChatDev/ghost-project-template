@@ -46,7 +46,7 @@ Before designing a screen, read `references/design-kit/README.md`. Put exact val
 
 When `PRODUCT.md` says the project is a browser game:
 
-- Follow the golden path in `GhostChatDev/ghost-skills` `skills/INDEX.md` when that repository is available to the session: planning, genre (`game-genres`), look (`art-styles`), engine, `game-loop-contract`, the engine skill, then `web-game-testing`.
+- Follow the golden path in `GhostChatDev/ghost-game-skills` `skills/INDEX.md` when that repository is available to the session: planning, genre (`game-genres`), look (`art-styles`), engine, `game-loop-contract`, the engine skill, then `web-game-testing`.
 - Every game, whatever the engine, has the four screens (title, playing, paused, over), buttons named Play, Pause, Resume and Play again, a pause when the tab is hidden, a restart that resets the whole run, and a read-only `window.game` with at least `screen` and `score`. The Ghost Screenshots play test presses Start by name and reads `window.game.screen`.
 - A 3D browser game with no engine chosen starts from `GhostChatDev/ghost-game-template` (then `node tools/rename.mjs "Title"`), and a 2D one from `GhostChatDev/ghost-game-template-2d` with `node tools/new-game.mjs --from <platformer|tower-defense|match3|phaser|littlejs> --name <name> --title "Title" --repo <dir>`; the starter's own `AGENTS.md` then applies. Every starter has sound, music, install and offline play, and checks (game loop, publish, quality: accessibility, keyboard, size, freezes, memory); the 2D ones also have a playtest bot.
 - Videos, thumbnails and posters for the project are made in `GhostChatDev/ghost-video-lab` (looks, recipes, rendered and checked MP4/PNG), not in the app.
